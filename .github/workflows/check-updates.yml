@@ -58,7 +58,6 @@ jobs:
         if: steps.check_changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRACE_ID: ${{ inputs.trace_id }}
         run: |
           gh workflow run deploy-plugins.yml --ref main -f trace_id="$TRACE_ID"
-          env:
-            TRACE_ID: ${{ inputs.trace_id }}
